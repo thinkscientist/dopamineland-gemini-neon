@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>DOPAMINE LAND — Interactive 3D Sensory Playground</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Fullscreen 3D WebGL Canvas Host -->
+    <div id="canvas-root"></div>
+
+    <!-- Floating Interaction Popups -->
+    <div id="popup-layer"></div>
+
+    <!-- Custom Luminous Cursor Halo -->
+    <div id="cursor-halo" aria-hidden="true"></div>
+
+    <!-- Euphoria Overdrive Celebration Banner -->
+    <div id="overdrive-banner" aria-live="polite">
+      <div class="overdrive-kicker">100% PURE SYNESTHESIA</div>
+      <div class="overdrive-title">EUPHORIA OVERDRIVE</div>
+    </div>
+
+    <!-- Atmospheric Entry Gate (Live 3D Scene already shimmers behind it!) -->
+    <div id="entry-overlay">
+      <div class="entry-card">
+        <div class="entry-badge">INTERACTIVE 3D AUDIO-VISUAL PLAYGROUND</div>
+        <h1 class="entry-logo">DOPAMINE<br /><span>LAND</span></h1>
+        <p class="entry-sub">
+          Five living Three.js realms of liquid iridescence, tactile neon physics,
+          warp-speed prisms, bioluminescent flora &amp; generative Web Audio.
+        </p>
+        <button id="btn-enter" class="enter-cta">
+          <span class="cta-glow"></span>
+          <span class="cta-text">ENTER DOPAMINE LAND</span>
+          <span class="cta-arrow">✦</span>
+        </button>
+        <div class="entry-meta">
+          <span>🎧 Best with sound on</span>
+          <span>•</span>
+          <span>Click, drag &amp; hold to sculpt</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Minimalist Glassmorphic HUD -->
+    <div id="hud-root">
+      <!-- Top Bar -->
+      <header class="hud-top">
+        <div class="brand-cluster glass-pill">
+          <span class="brand-dot"></span>
+          <span class="brand-name">DOPAMINE LAND</span>
+          <canvas id="eq-canvas" width="76" height="22" aria-label="Live audio equalizer"></canvas>
+        </div>
+
+        <!-- Center Dopamine Energy Meter & Combo -->
+        <div class="energy-cluster glass-pill">
+          <div class="energy-label-row">
+            <span class="energy-kicker">DOPAMINE</span>
+            <span id="dopamine-pct" class="energy-pct">18%</span>
+          </div>
+          <div class="energy-track">
+            <div id="dopamine-fill" class="energy-fill"></div>
+          </div>
+          <div class="score-wrap">
+            <span class="score-kicker">SPARK</span>
+            <span id="score-value" class="score-val">0</span>
+          </div>
+          <div id="combo-badge" class="combo-badge">
+            <span id="combo-count">x2</span>
+          </div>
+        </div>
+
+        <!-- Right Quick Action Controls -->
+        <div class="actions-cluster">
+          <button id="btn-boost" class="glass-btn boost-btn" title="Trigger Euphoria Overdrive (O)">
+            <span class="icon">⚡</span><span>Overdrive</span>
+          </button>
+          <button id="btn-autopilot" class="glass-btn" title="Toggle Cinema Auto-Pilot Camera">
+            <span class="icon">◎</span><span>Cinema</span>
+          </button>
+          <button id="btn-mute" class="glass-btn" title="Toggle Sound (M)">
+            <span class="icon">🔊</span><span>Sound</span>
+          </button>
+          <button id="btn-tuner" class="glass-btn" title="Open Sensory Tuner">
+            <span class="icon">sliders</span><span>Tune</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Collapsible Sensory Tuner Drawer -->
+      <aside id="tuner-drawer" class="tuner-drawer">
+        <div class="tuner-header">
+          <span>SENSORY TUNER</span>
+          <button id="btn-rand-palette" class="mini-pill" title="Randomize Palette (R)">✦ Shuffle</button>
+        </div>
+
+        <div class="tuner-section">
+          <div class="tuner-label">COLOR MOOD</div>
+          <div id="palette-grid" class="palette-grid"></div>
+        </div>
+
+        <div class="tuner-section">
+          <label class="slider-row">
+            <span>Neon Bloom</span>
+            <input id="slider-bloom" type="range" min="0.15" max="1.45" step="0.05" value="0.58" />
+          </label>
+          <label class="slider-row">
+            <span>Flow Speed</span>
+            <input id="slider-speed" type="range" min="0.25" max="2.4" step="0.05" value="1.0" />
+          </label>
+          <label class="slider-row">
+            <span>Prism Shift</span>
+            <input id="slider-chroma" type="range" min="0" max="0.012" step="0.0004" value="0.0028" />
+          </label>
+        </div>
+
+        <div class="tuner-footer">
+          <button id="btn-hide-ui" class="mini-pill full">Zen Fullscreen (Press H to restore)</button>
+          <div class="shortcut-hint">Keys: 1–5 Realms • Space Burst/Warp • R Palette • H Zen</div>
+        </div>
+      </aside>
+
+      <!-- Bottom Realm Switcher Dock -->
+      <footer class="hud-bottom">
+        <div class="realm-banner">
+          <div id="realm-title" class="realm-title">✦ Chromatic Nectar</div>
+          <div id="realm-hint" class="realm-hint">Sweep to sculpt • Click to pulse • Hold to supercharge</div>
+        </div>
+        <nav id="realm-dock" class="realm-dock glass-pill" aria-label="Sensory Realms"></nav>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
